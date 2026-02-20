@@ -1,0 +1,690 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+footer {
+  background-color: #e3f2fd;
+  color: #1a1a1a;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-image: url('Background.png'); /* Replace with your image path */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Makes the image stay in place while scrolling */
+  background-position: center;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 80px;
+  background-image: url('Background.png'); /* Replace with your image path */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+   /* Optional: subtle divider line */
+}
+
+
+
+.logo {
+  font-size: 35px;
+  font-weight: 750;
+  color: #ffffff;
+}
+
+.logo span {
+  background: linear-gradient(135deg, #0e75c9, #9c27b0); /* blue to purple */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+nav a {
+  margin: 0 15px;
+  color: #1a1a1a;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 18px;
+  transition: transform 0.3s ease, color 0.3s ease;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  transform: scale(1.0);
+  color: #ffffff;
+  background-color: rgba(25, 118, 210, 0.1);
+}
+
+.social-icons {
+  display: flex;
+  gap: 16px; /* Adds space between icons */
+}
+/* Increase the size of the social icons */
+.social-icons i {
+  width: 50px;
+  height: 50px;
+  font-size: 50px; /* For extra compatibility */
+  transition: all 0.3s ease;
+}
+
+.social-icons i {
+  background-color: transparent;
+  padding: 10px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  color: #ccc;
+}
+
+.social-icons i:hover {
+  border: 1px solid #2196f3;
+  background-color: #9c27b0; /* Optional: light background */
+  color: #2196f3;
+  cursor: pointer;
+}
+.icon-box {
+  display: inline-block;
+  padding: 10px;
+  border-radius: 50%;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.icon-box:hover {
+  transform: scale(1.4); /* Makes it 20% larger on hover */
+  /*background-color: rgba(33, 150, 243, 0.1);  Optional: subtle background */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+.resume-section {
+  padding: 40px 20px;
+  text-align: left;
+}
+
+.btn-download {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: black;
+  background-color: transparent;
+  border: 3px solid black;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-download:hover {
+  background-color: #007BFF; /* Bootstrap Blue */
+  color: white;
+  border-color: #007BFF;
+}
+
+
+.hero-text h1 {
+  font-size: 48px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+@media (max-width: 992px) {
+  .hero-text h1 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-text h1 {
+    font-size: 32px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-text h1 {
+    font-size: 26px;
+    text-align: center;
+  }
+}
+
+
+/* Add to style.css */
+.highlight-text {
+  color: #007bff; /* Change to any color you like */
+}
+.hero-text h1 {
+  font-size: 70px; /* You can adjust this as needed */
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+
+.highlight-text {
+  color: #1976d2; /* Optional: consistent highlight color */
+}
+
+.hero {
+  background-image: url('Background.png');
+  padding: 0px 20px 60px;   /* ⬅ increased top padding slightly */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  min-height: 100vh;
+  text-align: left;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+
+
+.hero p {
+  max-width: 600px;
+  margin: 20px 0; /* remove auto to stop centering */
+  color: #9c27b0;
+  text-align: left; /* align text to left */
+}
+
+.hero-text {
+  max-width: 50%;
+  text-align: left; /* Aligns all text to the left */
+  margin-left: 50px; /* Optional: creates space from the left edge */
+}
+
+/* Style for Name */
+.hero-text h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.hero-text h1 span {
+  color: #2196f3;
+}
+
+.typing-animation {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: typing 3s steps(19, end) forwards;
+  font-size: 35px;
+  font-weight: bold;
+  color: #1a237e;
+}
+
+/* Keyframes for typing effect */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 19ch } /* Number of characters in 'Junior Data Analyst' */
+}
+
+.hero-text p {
+  font-family: 'Manrope', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #000000; /* ✅ Violet color fixed */
+  margin-bottom: 30px;
+}
+
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-start; /* aligns buttons to the left */
+}
+
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn i {
+  margin-right: 8px;
+}
+
+.btn.primary {
+  background: #9c27b0;
+  color: #fff;
+  border: none;
+}
+
+.btn.primary:hover {
+  background: #9c27b0;
+}
+
+.btn.outline {
+  border: 1px solid #2196f3;
+  color: #2196f3;
+}
+
+.btn.outline:hover {
+  background: #2196f3;
+  color: #fff;
+}
+section h2 {
+  text-align: center;
+  font-size: 36px;
+  color: #0d47a1;
+  margin-bottom: 20px;
+}
+#contact {
+  background: #f8fbff;
+  padding: 50px 20px;
+}
+.hero-container {
+  display: flex;
+  align-items: flex-start; /* Align to the top */
+  justify-content: space-between;
+  gap: 40px;
+  padding: 40px;
+}
+
+.hero-image {
+  border-radius: 50%;
+  overflow: hidden;
+  width: 500px;
+  height: 500px;
+  flex-shrink: 0;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%; /* 👈 this moves the image *down* within the circle */
+  border-radius: 50%;
+  border: 1.5px solid #2196f3;
+}
+
+
+
+.experience-card:hover {
+  transform: scale(1.03); /* Enlarge slightly */
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); /* Stronger shadow on hover */
+}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap');
+
+.experience-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 30px;
+  text-align: center;
+  color: #333;
+  letter-spacing: 1px;
+}
+.badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: linear-gradient(to right, #42a5f5, #9c27b0); /* Green color */
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+    background: linear-gradient(270deg, #42a5f5, #9c27b0);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+.experience-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+.experience-card {
+  width: 90%;
+  max-width: 1000px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.experience-card .job-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2563eb; /* Blue text */
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #3b82f6, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.company span {
+  font-weight: 500;
+  font-size: 16px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.meta {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.experience-card strong {
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.experience-card ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 6px;
+}
+
+.experience-card ul li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 8px;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.experience-card ul li::before {
+  content: '●';
+  position: absolute;
+  left: 0;
+  color: #3b82f6;
+  font-size: 12px;
+  top: 2px;
+}
+.experience-section {
+  background-image: url('Background.png'); /* Replace with your background */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 80px 60px;
+  color: #000;
+}
+
+.experience-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+  padding: 0 40px; /* Adds space from left and right edges */
+}
+
+.experience-card {
+  width: 100%;
+  max-width: 800px; /* Reduced from 1000px for better spacing */
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Zig-zag layout with less extreme shifting */
+.experience-card:nth-child(odd) {
+  align-self: flex-start;
+  transform: translateX(-15px);
+}
+
+.experience-card:nth-child(even) {
+  align-self: flex-end;
+  transform: translateX(15px);
+}
+
+.experience-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #90caf9, #e3f2fd);
+  padding: 40px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap');
+
+.skills-section {
+  background-image: url('Background.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+
+.skill-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.category-title { 
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: #000033;
+  margin-top: 40px;
+}
+
+.skills-container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.skill-box {
+  background-color: white;
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Removed hover-related transition */
+}
+
+.skill-box img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+}
+
+.skill-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.education-section {
+  margin-top: 40px;
+}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap');
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: #000033;
+  margin-top: 40px;
+}
+
+.project-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* reduced gap */
+  font-size: 0.9rem; /* reduce text size */
+  padding: 10px; /* optional: reduce padding if any */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-size: cover;
+  background-color: #0f0f0f; /* fallback color */
+  font-family: sans-serif;
+}
+
+/* Project card with glass effect */
+.project-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+
+/* Header with title and icon */
+.project-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-header h2 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #1a237e;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.github-icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  filter: none;
+  transition: transform 0.2s ease;
+}
+
+.github-icon:hover {
+  transform: scale(1.1);
+  filter: brightness(0.6) sepia(1) hue-rotate(190deg) saturate(400%);
+}
+
+
+/* Description */
+.description {
+  margin: 10px 0;
+  color: #111;
+}
+
+/* List items */
+ul {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+ul li {
+  margin-bottom: 6px;
+  color: #333;
+}
+
+/* Tags */
+.tags {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags span {
+  background-color: rgb(255, 255, 255);
+  color: #000;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+.project-card {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.project-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card:last-child {
+  margin-bottom: 40px; /* Or more if needed */
+}
