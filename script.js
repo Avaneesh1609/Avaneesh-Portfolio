@@ -98,31 +98,91 @@ leftBtn.addEventListener('click', () => {
 
 
 
+
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Get references to the button and the navigation menu
     const menuToggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('nav');
-    
-    // Check if both elements were found
-    if (menuToggle && nav) {
-        // 2. Add the click event listener to the hamburger button
+    const nav = document.querySelector('header nav');
+    const links = nav.querySelectorAll('a');
+    const pill = nav.querySelector('.nav-pill');
+    let activeLink = links[0];
+    // Move the pill to a navigation link
+    function movePill(link) {
+        if (!link || window.innerWidth <= 650) {
+            return;
+        }
+        const navRect = nav.getBoundingClientRect();
+        const linkRect = link.getBoundingClientRect();
+        pill.style.width = linkRect.width + 'px';
+        pill.style.height = linkRect.height + 'px';
+        pill.style.transform =
+            `translate(${linkRect.left - navRect.left}px,
+                       ${linkRect.top - navRect.top}px)`;
+        pill.style.opacity = '1';
+    }
+    // Set active navigation
+    function setActive(link) {
+        links.forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+        activeLink = link;
+        movePill(link);
+    }
+    // Initial position
+    setActive(links[0]);
+    // Hover and click events
+    links.forEach(link => {
+        link.addEventListener('mouseenter', () => {
+            movePill(link);
+        });
+        link.addEventListener('click', () => {
+            setActive(link);
+            if (nav.classList.contains('open')) {
+                nav.classList.remove('open');
+            }
+
+        });
+
+    });
+    // Return pill to active link
+    nav.addEventListener('mouseleave', () => {
+        movePill(activeLink);
+    });
+    // Hamburger menu
+    if (menuToggle) {
         menuToggle.addEventListener('click', () => {
-            // 3. Toggle the 'open' class on the <nav> element
             nav.classList.toggle('open');
         });
 
-        // 4. OPTIONAL: Close the menu if a link is clicked
-        nav.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (nav.classList.contains('open')) {
-                    nav.classList.remove('open');
-                }
-            });
-        });
-    } else {
-        console.error("Error: Could not find .menu-toggle or nav elements.");
     }
+    // Detect current section while scrolling
+    const sections = document.querySelectorAll(
+        '#home, #skills, #experiences, #projects, #education, #contact'
+    );
+    const observer = new IntersectionObserver(entries => {
+        const visibleSections = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) =>
+                b.intersectionRatio - a.intersectionRatio
+            );
+        if (visibleSections.length) {
+            const id = visibleSections[0].target.id;
+            const link = nav.querySelector(
+                `a[href="#${id}"]`
+            );
+            if (link) {
+                setActive(link);
+            }
+        }
+    }, {
+        threshold: [0.2, 0.4, 0.6],
+        rootMargin: '-15% 0px -50% 0px'
+    });
+    sections.forEach(section => observer.observe(section));
+    // Recalculate position on resize
+    window.addEventListener('resize', () => {
+        movePill(activeLink);
+    });
 });
+
 
 
 
@@ -176,3 +236,168 @@ function downloadCV() {
     link.download = 'Avaneesh_CV.pdf';
     link.click();
 }
+
+
+
+document.querySelectorAll(".magnetic").forEach(button => {
+
+    button.addEventListener("mousemove", function(e) {
+
+        const rect = button.getBoundingClientRect();
+
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        button.style.transform =
+            `translate(${x * 0.8}px, ${y * 0.8}px) scale(1.08)`;
+    });
+
+    button.addEventListener("mouseleave", function() {
+        button.style.transform = "translate(0, 0) scale(1)";
+    });
+
+});
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('header nav');
+    const links = nav.querySelectorAll('a');
+    const pill = nav.querySelector('.nav-pill');
+
+    let activeLink = links[0];
+
+    // Move sliding pill
+    function movePill(link) {
+
+        if (!link) return;
+
+        const navRect = nav.getBoundingClientRect();
+        const linkRect = link.getBoundingClientRect();
+
+        pill.style.width = linkRect.width + 'px';
+        pill.style.height = linkRect.height + 'px';
+
+        pill.style.transform = `
+            translate(
+                ${linkRect.left - navRect.left}px,
+                ${linkRect.top - navRect.top}px
+            )
+        `;
+
+        pill.style.opacity = '1';
+    }
+
+    // Update active link
+    function setActive(link) {
+
+        if (!link) return;
+
+        links.forEach(item => {
+            item.classList.remove('active');
+        });
+
+        link.classList.add('active');
+
+        activeLink = link;
+
+        movePill(link);
+    }
+
+    // Initial active link
+    setActive(links[0]);
+
+    // Hover and click
+    links.forEach(link => {
+
+        link.addEventListener('mouseenter', () => {
+            movePill(link);
+        });
+
+        link.addEventListener('click', () => {
+
+            setActive(link);
+
+            // Close mobile menu
+            if (nav.classList.contains('open')) {
+                nav.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+
+        });
+
+    });
+
+    // Return pill to active link
+    nav.addEventListener('mouseleave', () => {
+        movePill(activeLink);
+    });
+
+    // Hamburger functionality
+    if (menuToggle) {
+
+        menuToggle.setAttribute('aria-expanded', 'false');
+
+        menuToggle.addEventListener('click', () => {
+
+            nav.classList.toggle('open');
+
+            const isOpen = nav.classList.contains('open');
+
+            menuToggle.setAttribute(
+                'aria-expanded',
+                isOpen
+            );
+
+            if (isOpen) {
+                movePill(activeLink);
+            }
+
+        });
+    }
+
+    // Scroll detection
+    const sections = document.querySelectorAll(
+        '#home, #skills, #experiences, #projects, #education, #contact'
+    );
+
+    const observer = new IntersectionObserver(entries => {
+
+        const visibleSections = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) =>
+                b.intersectionRatio - a.intersectionRatio
+            );
+
+        if (visibleSections.length > 0) {
+
+            const sectionId = visibleSections[0].target.id;
+
+            const matchingLink = nav.querySelector(
+                `a[href="#${sectionId}"]`
+            );
+
+            if (matchingLink) {
+                setActive(matchingLink);
+            }
+        }
+
+    }, {
+        threshold: [0.2, 0.4, 0.6],
+        rootMargin: '-15% 0px -50% 0px'
+    });
+
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+    // Recalculate pill position
+    window.addEventListener('resize', () => {
+        movePill(activeLink);
+    });
+
+});
+
+

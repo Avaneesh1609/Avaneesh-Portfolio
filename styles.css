@@ -71,6 +71,271 @@
 
 
 
+
+/* =========================================
+   HEADER & FLOATING GLASS NAVIGATION
+========================================= */
+
+/* Header */
+header {
+    width: 100%;
+    padding: 20px 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    z-index: 1000;
+    overflow: visible;
+}
+
+/* Logo */
+header .logo {
+    font-size: 26px;
+    font-weight: 700;
+
+    background: linear-gradient(
+        90deg,
+        #007bff,
+        #00eaff,
+        #007bff
+    );
+
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: logoGradient 4s linear infinite;
+}
+
+@keyframes logoGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Hamburger */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-foreground);
+    padding: 0;
+    z-index: 1001;
+}
+
+/* =========================================
+   OUTER FLOATING NAVIGATION CAPSULE
+========================================= */
+
+header nav {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    padding: 6px;
+
+    background: rgba(255, 255, 255, 0.82);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(210, 220, 235, 0.7);
+    border-radius: 50px;
+
+    /* Floating appearance */
+    box-shadow:
+        0 10px 25px rgba(30, 45, 70, 0.13),
+        0 4px 10px rgba(30, 45, 70, 0.07),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+
+    overflow: visible;
+    isolation: isolate;
+}
+
+/* Additional shadow underneath */
+header nav::after {
+    content: "";
+
+    position: absolute;
+
+    left: 8%;
+    right: 8%;
+    bottom: -12px;
+
+    height: 16px;
+
+    background: rgba(30, 45, 70, 0.16);
+
+    filter: blur(12px);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================================
+   SLIDING ACTIVE PILL
+========================================= */
+
+.nav-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    background: rgba(96, 165, 250, 0.16);
+
+    border: 1px solid rgba(96, 165, 250, 0.16);
+
+    border-radius: 50px;
+
+    pointer-events: none;
+
+    opacity: 0;
+    z-index: 0;
+
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
+}
+
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
+
+header nav a {
+    position: relative;
+    z-index: 1;
+
+    display: inline-block;
+
+    padding: 12px 18px;
+
+    color: #333;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    border-radius: 50px;
+
+    transition: color 0.3s ease;
+}
+
+/* Active link */
+header nav a.active {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+/* Hover */
+header nav a:hover {
+    color: #2563eb;
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 650px) {
+
+    /* Show hamburger */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Mobile header */
+    header {
+        padding: 15px 20px;
+    }
+
+    /* Mobile menu */
+    header nav {
+        position: fixed;
+
+        top: 60px;
+        left: 0;
+
+        width: 100%;
+        height: calc(100vh - 60px);
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 8px;
+
+        padding: var(--spacing-lg) 20px;
+
+        background: rgba(255, 255, 255, 0.96);
+
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+
+        border: none;
+        border-radius: 0;
+
+        box-shadow: none;
+
+        transform: translateX(100%);
+        transition: transform 0.4s ease-out;
+
+        z-index: 999;
+    }
+
+    /* Hide extra shadow on mobile */
+    header nav::after {
+        display: none;
+    }
+
+    /* Open menu */
+    header nav.open {
+        transform: translateX(0);
+    }
+
+    /* Mobile links */
+    header nav a {
+        display: block;
+
+        width: 100%;
+
+        padding: 14px 20px;
+
+        text-align: center;
+
+        border-radius: 12px;
+    }
+
+    /* Mobile active pill */
+    .nav-pill {
+        border-radius: 12px;
+    }
+}
+
+
+
+
+
 :root {
     /* Colors - Light Theme */
     --color-background: hsl(210, 30%, 98%);
@@ -290,6 +555,11 @@ nav a:active {
     gap: var(--spacing-md);
     align-items: center;
     margin-top: 2rem;
+}
+
+.magnetic {
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
 }
 
 @media (min-width: 640px) {
@@ -966,4 +1236,13 @@ nav a:active {
     .section-description {
         font-size: 1rem;
     }
+}
+
+
+/* Remove magnetic button hover color changes */
+.hero-buttons .btn:hover,
+.hero-buttons .btn:focus,
+.hero-buttons .btn:active {
+    background: var(--glass-bg);
+    color: var(--color-foreground);
 }
