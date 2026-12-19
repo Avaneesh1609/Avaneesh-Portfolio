@@ -1,3 +1,4 @@
+
 /* Reset & Base Styles */
 * {
     margin: 0;
@@ -6,6 +7,13 @@
 }
 
 
+/* Remove magnetic button hover color changes */
+.hero-buttons .btn:hover,
+.hero-buttons .btn:focus,
+.hero-buttons .btn:active {
+    background: var(--glass-bg);
+    color: var(--color-foreground);
+}
 .menu-toggle {
     display: none; /* Hide by default */
     background: none;
@@ -69,271 +77,19 @@
 }
 
 
-
-
-
-/* =========================================
-   HEADER & FLOATING GLASS NAVIGATION
-========================================= */
-
-/* Header */
-header {
-    width: 100%;
-    padding: 20px 60px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    position: fixed;
-    top: 0;
-    left: 0;
-
-    background: rgba(255, 255, 255, 0.65);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-
-    z-index: 1000;
-    overflow: visible;
+.sliding-pill {
+    background: rgba(37, 99, 235, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.2);
+    border-radius: 30px;
+    transition: all 0.35s ease;
 }
 
-/* Logo */
-header .logo {
-    font-size: 26px;
-    font-weight: 700;
-
-    background: linear-gradient(
-        90deg,
-        #007bff,
-        #00eaff,
-        #007bff
-    );
-
-    background-size: 300%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    animation: logoGradient 4s linear infinite;
+.sliding-pill a {
+    color: #ffffff;
 }
-
-@keyframes logoGradient {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-/* Hamburger */
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: var(--color-foreground);
-    padding: 0;
-    z-index: 1001;
-}
-
-/* =========================================
-   OUTER FLOATING NAVIGATION CAPSULE
-========================================= */
-
-header nav {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    gap: 4px;
-
-    padding: 6px;
-
-    background: rgba(255, 255, 255, 0.82);
-
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-
-    border: 1px solid rgba(210, 220, 235, 0.7);
-    border-radius: 50px;
-
-    /* Floating appearance */
-    box-shadow:
-        0 10px 25px rgba(30, 45, 70, 0.13),
-        0 4px 10px rgba(30, 45, 70, 0.07),
-        inset 0 1px 2px rgba(255, 255, 255, 0.95);
-
-    overflow: visible;
-    isolation: isolate;
-}
-
-/* Additional shadow underneath */
-header nav::after {
-    content: "";
-
-    position: absolute;
-
-    left: 8%;
-    right: 8%;
-    bottom: -12px;
-
-    height: 16px;
-
-    background: rgba(30, 45, 70, 0.16);
-
-    filter: blur(12px);
-
-    z-index: -1;
-    pointer-events: none;
-}
-
-/* =========================================
-   SLIDING ACTIVE PILL
-========================================= */
-
-.nav-pill {
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    background: rgba(96, 165, 250, 0.16);
-
-    border: 1px solid rgba(96, 165, 250, 0.16);
-
-    border-radius: 50px;
-
-    pointer-events: none;
-
-    opacity: 0;
-    z-index: 0;
-
-    transition:
-        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.2s ease;
-}
-
-/* =========================================
-   NAVIGATION LINKS
-========================================= */
-
-header nav a {
-    position: relative;
-    z-index: 1;
-
-    display: inline-block;
-
-    padding: 12px 18px;
-
-    color: #333;
-
-    text-decoration: none;
-    white-space: nowrap;
-
-    border-radius: 50px;
-
-    transition: color 0.3s ease;
-}
-
-/* Active link */
-header nav a.active {
-    color: #2563eb;
-    font-weight: 600;
-}
-
-/* Hover */
-header nav a:hover {
-    color: #2563eb;
-}
-
-/* =========================================
-   MOBILE NAVIGATION
-========================================= */
-
-@media (max-width: 650px) {
-
-    /* Show hamburger */
-    .menu-toggle {
-        display: block;
-    }
-
-    /* Mobile header */
-    header {
-        padding: 15px 20px;
-    }
-
-    /* Mobile menu */
-    header nav {
-        position: fixed;
-
-        top: 60px;
-        left: 0;
-
-        width: 100%;
-        height: calc(100vh - 60px);
-
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-
-        gap: 8px;
-
-        padding: var(--spacing-lg) 20px;
-
-        background: rgba(255, 255, 255, 0.96);
-
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-
-        border: none;
-        border-radius: 0;
-
-        box-shadow: none;
-
-        transform: translateX(100%);
-        transition: transform 0.4s ease-out;
-
-        z-index: 999;
-    }
-
-    /* Hide extra shadow on mobile */
-    header nav::after {
-        display: none;
-    }
-
-    /* Open menu */
-    header nav.open {
-        transform: translateX(0);
-    }
-
-    /* Mobile links */
-    header nav a {
-        display: block;
-
-        width: 100%;
-
-        padding: 14px 20px;
-
-        text-align: center;
-
-        border-radius: 12px;
-    }
-
-    /* Mobile active pill */
-    .nav-pill {
-        border-radius: 12px;
-    }
-}
-
-
-
 
 
 :root {
@@ -411,6 +167,7 @@ header .logo {
     background: linear-gradient(90deg, #007bff, #00eaff, #007bff);
     background-size: 300%;
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: logoGradient 4s linear infinite;
 }
@@ -427,25 +184,63 @@ header .logo {
     }
 }
 
+nav a:hover {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+}
+nav a.active {
+    color: #fff !important;
+}
+
+nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
 
 nav a {
-    display: inline-block; /* make padding and background visible */
-    color: #000; /* default text color */
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    color: #000;
     text-decoration: none;
-    padding: 8px 12px;
-    border-radius: 4px; /* optional: rounded background */
-    transition: color 0.3s, background-color 0.3s; /* smooth transition */
-    
+    padding: 10px 14px;
+    border-radius: 30px;
+    transition: color 0.3s ease;
 }
 
 nav a:hover {
-    color: #4ae8ea; /* text color on hover */
-}
-nav a:active {
-     background-color: rgba(0, 0, 0, 0.1); /* semi-transparent background on click */
-    color: #4ae8ea; /* optional: keep hover color on click */
+    color: #2563EB;
 }
 
+nav a.active {
+    color: #fff;
+}
+
+.sliding-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 30px;
+
+    background: rgba(37, 99, 235, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    box-shadow:
+        0 4px 15px rgba(37, 99, 235, 0.22),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    z-index: 1;
+    pointer-events: none;
+}
 
 
 /* Section */
@@ -557,11 +352,6 @@ nav a:active {
     margin-top: 2rem;
 }
 
-.magnetic {
-    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-    will-change: transform;
-}
-
 @media (min-width: 640px) {
     .hero-buttons {
         flex-direction: row;
@@ -603,6 +393,7 @@ nav a:active {
     font-weight: bold;
     background: linear-gradient(90deg, #007bff, #00eaff);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 1rem;
     border-right: 3px solid #00eaff; /* ✅ ADDED: blinking cursor */
@@ -1237,14 +1028,968 @@ nav a:active {
         font-size: 1rem;
     }
 }
-
-
-/* Remove magnetic button hover color changes */
-.hero-buttons .btn:hover,
-.hero-buttons .btn:focus,
-.hero-buttons .btn:active {
-    background: var(--glass-bg);
-    color: var(--color-foreground);
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/*new*/
+
+.menu-toggle {
+    display: none; /* Hide by default */
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-foreground);
+    padding: 0;
+    z-index: 1001; /* Ensure it's above everything */
+}
+
+
+@media (max-width: 650px) {
+    /* Show the hamburger menu icon */
+    .menu-toggle {
+        display: block; 
+    }
+
+    /* Stack the header elements (logo, toggle) and align them */
+    header {
+        padding: 15px var(--spacing-md);
+    }
+    
+    /* NAV: Make it full-width, fixed, and hidden off-screen */
+    header nav {
+        position: fixed;
+        top: 60px; /* Below the header height */
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 60px); /* Fill the rest of the viewport */
+        background: rgba(255, 255, 255, 0.95); /* Semi-transparent white background */
+        backdrop-filter: blur(15px);
+        flex-direction: column; /* Stack links vertically */
+        padding: var(--spacing-lg) 0;
+        transform: translateX(100%); /* Push off-screen to the right */
+        transition: transform 0.4s ease-out;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+    }
+
+    /* NAV LINKS: Center and make them larger for tapping */
+    header nav a {
+        display: block; /* Take full width */
+        text-align: center;
+        padding: var(--spacing-md) 0;
+        font-size: 4srem;
+        margin: 0;
+    }
+
+    /* Class added by JS to show the menu */
+    header nav.open {
+        transform: translateX(0); /* Slide into view */
+    }
+}
+
+/* Reset Header Padding for Mobile */
+@media (max-width: 600px) {
+    header {
+        padding: 15px 20px;
+    }
+}
+
+
+
+
+:root {
+    /* Colors - Light Theme */
+    --color-background: hsl(210, 30%, 98%);
+    --color-foreground: hsl(220, 20%, 20%);
+    --color-primary: hsl(200, 80%, 55%);
+    --color-primary-foreground: hsl(0, 0%, 100%);
+    --color-accent: hsl(180, 70%, 60%);
+    --color-muted: hsl(220, 15%, 50%);
+    --color-border: hsl(210, 20%, 88%);
+    
+    /* Glass Effect */
+    --glass-bg: hsla(0, 0%, 100%, 0.7);
+    --glass-border: hsla(210, 20%, 88%, 0.3);
+    
+    /* Gradients */
+    --gradient-start: hsl(210, 40%, 98%);
+    --gradient-end: hsl(200, 50%, 96%);
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    --spacing-3xl: 5rem;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    color: var(--color-foreground);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+
+
+/* HEADER */
+header {
+    width: 100%;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+}
+
+header .logo {
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #007bff, #00eaff, #007bff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: logoGradient 4s linear infinite;
+}
+
+@keyframes logoGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+nav a {
+    display: inline-block; /* make padding and background visible */
+    color: #000; /* default text color */
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px; /* optional: rounded background */
+    transition: color 0.3s, background-color 0.3s; /* smooth transition */
+    
+}
+
+nav a:hover {
+    color: #4ae8ea; /* text color on hover */
+}
+nav a:active {
+     background-color: rgba(0, 0, 0, 0.1); /* semi-transparent background on click */
+    color: #4ae8ea; /* optional: keep hover color on click */
+}
+
+
+
+/* Section */
+.section {
+    padding: var(--spacing-3xl) var(--spacing-md);
+}
+
+.section-gradient {
+    background: linear-gradient(to bottom, transparent, hsla(var(--gradient-start), 0.5));
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-3xl);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-md);
+    background: linear-gradient(to right, var(--color-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-description {
+    font-size: 1.25rem;
+    color: var(--color-muted);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Glass Card Effect */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 48px rgba(31, 38, 135, 0.15);
+}
+
+
+
+/* Hero Section */
+/* HERO SECTION - Fixed for mobile responsiveness */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: var(--spacing-md);
+    /* Add top padding to account for fixed header */
+    padding-top: 100px;
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    background-image: url('hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1000px;
+    width: 100%;
+    animation: fadeInUp 1.5s ease-out;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+    background: linear-gradient(to right, var(--color-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--color-muted);
+    margin-bottom: var(--spacing-xl);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: center;
+    margin-top: 2rem;
+}
+
+@media (min-width: 640px) {
+    .hero-buttons {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.arrow-down {
+    color: var(--color-muted);
+}
+
+/* HERO ABOUT BLOCK (summary + image) */
+.hero-about {
+    margin-top: 2rem;
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.hero-about-text {
+    flex: 1;
+    text-align: left;
+}
+
+/* ✅ MODIFIED: Removed CSS animation — JS typewriter handles the effect now */
+.hero-position {
+    white-space: nowrap;
+    font-size: 35px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #007bff, #00eaff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+    border-right: 3px solid #00eaff; /* ✅ ADDED: blinking cursor */
+    display: inline-block;
+    animation: blink-cursor 0.8s step-end infinite; /* ✅ ADDED: cursor blink */
+}
+
+/* ✅ ADDED: cursor blink keyframe */
+@keyframes blink-cursor {
+    0%, 100% { border-color: #00eaff; }
+    50%       { border-color: transparent; }
+}
+
+
+.hero-summary {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+}
+
+/* HERO IMAGE */
+.hero-about-image {
+    flex-shrink: 0;
+}
+
+.hero-about-image img {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.15);
+}
+
+/* MOBILE RESPONSIVE STYLES */
+@media (max-width: 900px) {
+    .hero-section {
+        padding-top: 80px;
+        min-height: auto;
+        padding-bottom: 3rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+        line-height: 1.3;
+    }
+
+    .hero-about {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .hero-about-text {
+        text-align: center;
+    }
+
+    .hero-position {
+        font-size: 24px;
+        animation: typing 3s steps(170, end) forwards;
+    }
+
+    .hero-summary {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .hero-about-image img {
+        width: 250px;
+        height: 330px;
+    }
+}
+
+/* EXTRA SMALL MOBILE */
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 70px 1rem 2rem 1rem;
+    }
+
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .hero-position {
+        font-size: 20px;
+        white-space: normal;
+        width: auto;
+        animation: none;
+    }
+
+    .hero-summary {
+        font-size: 0.95rem;
+    }
+
+    .hero-about-image img {
+        width: 200px;
+        height: 280px;
+    }
+
+    .hero-buttons {
+        width: 100%;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+}
+
+/* Keyframes for animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+/* Experiences & Education Grid */
+.experiences-grid,
+.education-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .experiences-grid,
+    .education-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Card Styling (reuse glass-card) */
+.experience-card,
+.education-card {
+    padding: 1.5rem;
+    text-align: left;
+}
+
+.experience-role,
+.education-degree {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--color-primary);
+}
+
+.experience-company,
+.education-institute {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    color: var(--color-muted);
+}
+
+.experience-duration,
+.education-duration {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.experience-description,
+.education-description {
+    font-size: 1rem;
+    color: var(--color-muted);
+    line-height: 1.6;
+}
+
+
+
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 2rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.btn-primary {
+    background: var(--glass-bg);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    backdrop-filter: blur(10px);
+}
+
+.btn-primary:hover {
+    background: #4ae8ea;
+    transform: translateY(-2px);
+    color: #000;
+}
+
+.btn-outline {
+    background: var(--glass-bg);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    backdrop-filter: blur(10px);
+}
+
+.btn-outline:hover {
+    background: #4ae8ea;
+    transform: translateY(-2px);
+    color: #000;
+}
+
+.btn-download {
+    background: var(--glass-bg);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    backdrop-filter: blur(10px);
+}
+
+.btn-download:hover {
+    background: #4ae8ea;
+    transform: translateY(-2px);
+    color: #000;
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+
+
+/* Skills Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .skills-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.skill-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    animation: scaleIn 0.6s ease-out;
+    cursor: pointer;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 48px rgba(31, 38, 135, 0.15);
+}
+
+.skill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: hsla(200, 80%, 55%, 0.1);
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    transition: 0.3s ease;
+}
+
+.skill-title {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+    transition: 0.3s ease;
+}
+
+.skill-description {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    transition: 0.3s ease;
+}
+
+/* Logo hover animation - Pulse effect only */
+.skill-card:hover .skill-icon {
+    transform: scale(1.15);
+    box-shadow: 0 8px 24px rgba(31, 38, 135, 0.25);
+}
+
+/* SVG icon hover effect */
+.skill-icon svg {
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover .skill-icon svg {
+    transform: scale(1.1);
+    filter: drop-shadow(0 2px 8px rgba(31, 38, 135, 0.3));
+}
+
+.skill-title {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover .skill-title {
+    color: var(--color-primary);
+    transform: scale(1.05);
+}
+
+.skill-description {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover .skill-description {
+    color: var(--color-text);
+}
+
+/* Pulse effect for icon */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1.15);
+    }
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+.skill-card:hover .skill-icon {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Contact Grid */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .contact-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.contact-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 48px rgba(31, 38, 135, 0.15);
+}
+
+.contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: hsla(200, 80%, 55%, 0.1);
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.contact-title {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-primary);
+}
+
+.contact-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--color-accent);
+}
+
+
+/* Logo hover animation */
+.contact-card:hover .contact-icon {
+    transform: scale(1.2) rotate(10deg);
+    background: hsla(200, 80%, 55%, 0.2);
+    box-shadow: 0 8px 24px rgba(31, 38, 135, 0.25);
+}
+
+/* SVG icon hover effect */
+.contact-icon svg {
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover .contact-icon svg {
+    transform: scale(1.1);
+    filter: drop-shadow(0 2px 8px rgba(31, 38, 135, 0.3));
+}
+
+.contact-title {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-primary);
+    transition: color 0.3s ease;
+}
+
+
+.contact-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--color-accent);
+}
+
+/* Optional: Add a pulse animation on hover */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.contact-card:hover .contact-icon {
+    animation: pulse 1s infinite;
+}
+
+
+
+/* Footer */
+.footer {
+    padding: 2rem 1rem;
+    text-align: center;
+    border-top: 1px solid hsla(210, 20%, 88%, 0.5);
+    color: var(--color-muted);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.125rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .section-description {
+        font-size: 1rem;
+    }
+}
+
+/* spotlight cursor */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+
+    background: radial-gradient(
+        circle,
+        rgba(9, 51, 140, 0.12) 0%,
+        rgba(9, 52, 144, 0.06) 35%,
+        transparent 70%
+    );
+
+    transform: translate(-50%, -50%);
+    left: var(--mouse-x, -500px);
+    top: var(--mouse-y, -500px);
+}
+
+/* spotlight cursor hover color */
+.section-title {
+    background: radial-gradient(
+        circle 65px at var(--spot-x, -100px) var(--spot-y, -100px),
+        #2563EB 0%,
+        #2563EB 35%,
+        #87CEFA 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+
+/* text fan out */
+nav a {
+    display: inline-block;
+    transition: letter-spacing 0.35s ease, color 0.3s ease;
+    letter-spacing: 0px;
+}
+
+nav a:hover {
+    letter-spacing: 2px;
+}
+
+
+.project-card {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1) translateZ(0);
+    position: relative;
+    z-index: 1;
+
+    transition:
+        filter 0.4s ease,
+        transform 0.4s ease,
+        opacity 0.4s ease;
+}
+
+/* Blur the other cards */
+.project-card.blurred {
+    filter: blur(4px);
+    opacity: 0.5;
+    transform: scale(0.96);
+}
+
+/* Bring the hovered card forward */
+.project-card.highlighted {
+    filter: blur(0);
+    opacity: 1;
+    transform: scale(1.10) !important;
+    z-index: 100;
+    position: relative;
+}
+
+
+/* github button hover */
+/* GitHub Button Hover */
+.project-card .btn-outline:hover {
+    background-color: royalblue !important;
+    color: white !important;
+    border-color: royalblue !important;
+}
+
+.project-card .btn-outline:hover svg {
+    stroke: white;
+}
+.project-card .btn-outline {
+    transition: all 0.3s ease;
+}
